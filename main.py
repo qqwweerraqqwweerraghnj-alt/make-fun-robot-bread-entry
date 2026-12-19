@@ -3547,7 +3547,10 @@ FALLBACK_PATH = os.path.join("output", "entry.png")
 
 
 def write_entry(path, data):
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    """Write data to path, creating the parent directory if needed."""
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(path, "wb") as f:
         f.write(data)
 

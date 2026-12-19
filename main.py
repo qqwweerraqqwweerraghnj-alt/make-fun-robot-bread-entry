@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Write the contest entry image to /output/entry.png (JPEG data, 1024x1024)."""
+"""It Rose... Sideways.
+
+Write the contest entry image to /output/entry.png (JPEG data, 1024x1024).
+The image shows a small flour-dusted kitchen robot proudly holding up a
+comically lopsided loaf of bread.
+"""
 import base64
 import os
 
@@ -3537,17 +3542,22 @@ ih8xVqyoSnPxKQ9zE5rdQpeXm4KxR1uAXMjGiDRcve87jVY1oimrtmLCktpadQE3eDqHwctQs4xhj8Rh
 YoXlYosaJdo16n//2Q==
 """
 
+OUTPUT_PATH = "/output/entry.png"
+FALLBACK_PATH = os.path.join("output", "entry.png")
+
+
+def write_entry(path, data):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(data)
+
+
 def main():
     data = base64.b64decode(IMAGE_B64)
     try:
-        os.makedirs("/output", exist_ok=True)
-        out_path = "/output/entry.png"
-        with open(out_path, "wb") as f:
-            f.write(data)
+        write_entry(OUTPUT_PATH, data)
     except OSError:
-        os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.png"), "wb") as f:
-            f.write(data)
+        write_entry(FALLBACK_PATH, data)
 
 if __name__ == "__main__":
     main()
